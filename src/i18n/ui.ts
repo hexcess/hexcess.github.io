@@ -46,7 +46,7 @@ export interface Content {
   boot: string[];
   apps: Record<AppId, { title: string; label: string }>;
   settings: { heading: string; lang: string; rain: string };
-  work: { desc: string; linkLabel: string };
+  work: { desc: string; linkLabel: string; discord: string };
   bootHint: string;
   prompt: string;
   help: string[];
@@ -99,6 +99,7 @@ const en: Content = {
   work: {
     desc: 'Experimental Xbox Series X|S (GDK) title runner for Windows x64: PE loader, XMem, d3d12_xs to PC D3D12, RDNA2 to DXIL. C++20 / CMake, GPL-3.0-or-later.',
     linkLabel: 'github.com/Blackwall-xs',
+    discord: 'Blackwall Discord',
   },
   bootHint: "type 'help' to explore",
   prompt: '$',
@@ -151,6 +152,7 @@ const en: Content = {
       desc: 'where to find me',
       output: [
         '<span class="hi">github.com/Blackwall-xs</span>   public work',
+        '<span class="hi">discord.gg/eeuYhcP3av</span>   blackwall discord',
         '<span class="hi">github.com/hexcess</span>       everything else',
       ],
     },
@@ -183,6 +185,7 @@ const en: Content = {
   contactHeading: 'contact',
   contact: [
     'Public work: <a href="https://github.com/Blackwall-xs">github.com/Blackwall-xs</a> - an experimental Xbox Series X|S (GDK) title runner for Windows x64.',
+    'Blackwall Discord: <a href="https://discord.gg/eeuYhcP3av">discord.gg/eeuYhcP3av</a>.',
     'Everything else lives at <a href="https://github.com/hexcess">github.com/hexcess</a>.',
   ],
 };
@@ -219,6 +222,7 @@ const pt: Content = {
   work: {
     desc: 'Title runner experimental para Xbox Series X|S (GDK) em Windows x64: PE loader, XMem, d3d12_xs para D3D12 de PC, RDNA2 para DXIL. C++20 / CMake, GPL-3.0-or-later.',
     linkLabel: 'github.com/Blackwall-xs',
+    discord: 'Discord do Blackwall',
   },
   bootHint: "escreve 'help' para explorar",
   prompt: '$',
@@ -271,6 +275,7 @@ const pt: Content = {
       desc: 'onde me encontrar',
       output: [
         '<span class="hi">github.com/Blackwall-xs</span>   trabalho público',
+        '<span class="hi">discord.gg/eeuYhcP3av</span>   discord do blackwall',
         '<span class="hi">github.com/hexcess</span>       todo o resto',
       ],
     },
@@ -303,6 +308,7 @@ const pt: Content = {
   contactHeading: 'contacto',
   contact: [
     'Trabalho público: <a href="https://github.com/Blackwall-xs">github.com/Blackwall-xs</a> - um title runner experimental para Xbox Series X|S (GDK) em Windows x64.',
+    'Discord do Blackwall: <a href="https://discord.gg/eeuYhcP3av">discord.gg/eeuYhcP3av</a>.',
     'Todo o resto vive em <a href="https://github.com/hexcess">github.com/hexcess</a>.',
   ],
 };

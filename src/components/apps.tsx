@@ -49,6 +49,9 @@ export function WorkApp({ t }: { t: Content }) {
       <p className="lede">
         <a href="https://github.com/Blackwall-xs">{t.work.linkLabel}</a>
       </p>
+      <p className="lede">
+        {t.work.discord}: <a href="https://discord.gg/eeuYhcP3av">discord.gg/eeuYhcP3av</a>
+      </p>
     </>
   );
 }
