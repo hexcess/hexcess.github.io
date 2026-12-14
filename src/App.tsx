@@ -46,6 +46,17 @@ export default function App() {
     return () => mq.removeEventListener('change', onChange);
   }, []);
 
+  // the OS never scrolls: kill restored page scroll (html and body) for good
+  useEffect(() => {
+    const reset = () => {
+      document.documentElement.scrollTop = 0;
+      document.body.scrollTop = 0;
+    };
+    reset();
+    document.addEventListener('scroll', reset, true);
+    return () => document.removeEventListener('scroll', reset, true);
+  }, []);
+
   const setRainPersist = (v: boolean) => {
     setRain(v);
     localStorage.setItem(RAIN_KEY, v ? '1' : '0');

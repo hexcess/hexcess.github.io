@@ -1,5 +1,8 @@
 /* hexcess os: boot, desktop, windows, taskbar */
 
+/* glyph rain: fixed behind everything, never in flow */
+.bg { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+
 .boot {
   position: fixed; inset: 0; z-index: 100;
   background: var(--bg);
@@ -13,7 +16,7 @@
 .boot .line b { color: var(--red); font-weight: 400; }
 
 .desktop {
-  position: relative;
+  position: relative; z-index: 1;
   height: 100dvh;
   overflow: hidden;
   padding: 2.5rem 1.25rem 4.5rem;
