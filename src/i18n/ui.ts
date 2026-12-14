@@ -1,19 +1,40 @@
 export const languages = {
   en: 'English',
   pt: 'Português',
-};
+} as const;
 
-export type Locale = keyof typeof languages;
+export type Lang = keyof typeof languages;
 
-export interface TerminalLine {
-  cls: string;
+/** cls: cmd = bright prompt line, out = dim output, err = error */
+export interface TermLine {
+  cls: 'cmd' | 'out' | 'err';
   html: string;
 }
 
+export interface CommandDef {
+  /** exact (lowercase) command the user types */
+  cmd: string;
+  /** one-line description shown by help */
+  desc: string;
+  /** output lines, trusted local HTML */
+  output: string[];
+}
+
 export interface Content {
+  htmlLang: string;
   title: string;
   description: string;
-  terminal: TerminalLine[];
+  boot: TermLine[];
+  bootHint: string;
+  prompt: string;
+  help: string[];
+  commands: CommandDef[];
+  unknownCmd: (c: string) => string;
+  unknownHint: string;
+  langUsage: string;
+  langSet: (l: string) => string;
+  sudo: string;
+  whoamiHeading: string;
   whoami: string[];
   focusHeading: string;
   focus: { k: string; d: string }[];
@@ -26,10 +47,11 @@ export interface Content {
 }
 
 const en: Content = {
+  htmlLang: 'en',
   title: 'hexcess - reverse engineering & title runners',
   description:
     'hexcess // k1ngsl4y3r. Low-level systems, reverse engineering, binary recompilation, D3D12 and Vulkan. Closer to the metal.',
-  terminal: [
+  boot: [
     { cls: 'cmd', html: '<span class="p">$</span> whoami' },
     { cls: 'out', html: 'hexcess <span class="hi">//</span> k1ngsl4y3r' },
     { cls: 'out', html: 'low-level systems, reverse engineering <span class="hi">&amp;</span> title runners' },
@@ -46,6 +68,67 @@ const en: Content = {
     { cls: 'out', html: '<b>[REPOS]</b>  blackwall is public: <span class="hi">github.com/Blackwall-xs</span>' },
     { cls: 'out', html: '<b>[MODE]</b>   everything is open source if you can read assembly' },
   ],
+  bootHint: "type 'help' to explore",
+  prompt: '$',
+  help: [
+    'help            this list',
+    'whoami          who is behind the handle',
+    'cat focus.txt   current focus areas',
+    'ls ~/work       public work',
+    'status          what is happening now',
+    'contact         where to find me',
+    'lang en|pt      switch the language',
+    'clear           wipe the screen',
+  ],
+  commands: [
+    {
+      cmd: 'whoami',
+      desc: 'who is behind the handle',
+      output: [
+        'hexcess <span class="hi">//</span> k1ngsl4y3r',
+        'low-level systems, reverse engineering <span class="hi">&amp;</span> title runners',
+      ],
+    },
+    {
+      cmd: 'cat focus.txt',
+      desc: 'current focus areas',
+      output: [
+        'reverse engineering &amp; binary analysis',
+        'static &amp; dynamic recompilation',
+        'graphics pipelines: <span class="hi">d3d12 &amp; vulkan</span>',
+        'homelab, infrastructure &amp; security research',
+        'game systems &amp; server engineering',
+      ],
+    },
+    {
+      cmd: 'ls ~/work',
+      desc: 'public work',
+      output: ['<span class="hi">blackwall-xs/</span>  experimental xbox series x|s (gdk) title runner'],
+    },
+    {
+      cmd: 'status',
+      desc: 'what is happening now',
+      output: [
+        '<b>[STATUS]</b> in the lab: reversing, recompiling, building tooling',
+        '<b>[REPOS]</b>  blackwall is public: <span class="hi">github.com/Blackwall-xs</span>',
+        '<b>[MODE]</b>   everything is open source if you can read assembly',
+      ],
+    },
+    {
+      cmd: 'contact',
+      desc: 'where to find me',
+      output: [
+        '<span class="hi">github.com/Blackwall-xs</span>   public work',
+        '<span class="hi">github.com/hexcess</span>       everything else',
+      ],
+    },
+  ],
+  unknownCmd: (c) => `bash: ${c}: command not found`,
+  unknownHint: "try 'help'",
+  langUsage: 'usage: lang en|pt',
+  langSet: (l) => `language set to ${l}`,
+  sudo: 'nice try. this shell is not real.',
+  whoamiHeading: 'whoami',
   whoami: [
     'I work close to the metal: tearing down shipped binaries to map undocumented behavior, lifting legacy machine code onto native targets, and wiring the <b>graphics and hook layers</b> that make it run.',
     'The rest of the time goes to game systems, homelab infrastructure, and defensive tooling.',
@@ -74,10 +157,11 @@ const en: Content = {
 };
 
 const pt: Content = {
+  htmlLang: 'pt-PT',
   title: 'hexcess - engenharia inversa e title runners',
   description:
     'hexcess // k1ngsl4y3r. Sistemas de baixo nível, engenharia inversa, recompilação de binários, D3D12 e Vulkan. Junto ao metal.',
-  terminal: [
+  boot: [
     { cls: 'cmd', html: '<span class="p">$</span> whoami' },
     { cls: 'out', html: 'hexcess <span class="hi">//</span> k1ngsl4y3r' },
     { cls: 'out', html: 'sistemas de baixo nível, engenharia inversa <span class="hi">&amp;</span> title runners' },
@@ -94,6 +178,67 @@ const pt: Content = {
     { cls: 'out', html: '<b>[REPOS]</b>  blackwall é público: <span class="hi">github.com/Blackwall-xs</span>' },
     { cls: 'out', html: '<b>[MODE]</b>   tudo é open source se souberes ler assembly' },
   ],
+  bootHint: "escreve 'help' para explorar",
+  prompt: '$',
+  help: [
+    'help            esta lista',
+    'whoami          quem está atrás do handle',
+    'cat focus.txt   áreas de foco atuais',
+    'ls ~/work       trabalho público',
+    'status          o que se passa agora',
+    'contact         onde me encontrar',
+    'lang en|pt      mudar a língua',
+    'clear           limpar o ecrã',
+  ],
+  commands: [
+    {
+      cmd: 'whoami',
+      desc: 'quem está atrás do handle',
+      output: [
+        'hexcess <span class="hi">//</span> k1ngsl4y3r',
+        'sistemas de baixo nível, engenharia inversa <span class="hi">&amp;</span> title runners',
+      ],
+    },
+    {
+      cmd: 'cat focus.txt',
+      desc: 'áreas de foco atuais',
+      output: [
+        'engenharia inversa &amp; análise de binários',
+        'recompilação estática &amp; dinâmica',
+        'pipelines gráficos: <span class="hi">d3d12 &amp; vulkan</span>',
+        'homelab, infraestrutura &amp; investigação de segurança',
+        'sistemas de jogos &amp; engenharia de servidores',
+      ],
+    },
+    {
+      cmd: 'ls ~/work',
+      desc: 'trabalho público',
+      output: ['<span class="hi">blackwall-xs/</span>  title runner experimental para xbox series x|s (gdk)'],
+    },
+    {
+      cmd: 'status',
+      desc: 'o que se passa agora',
+      output: [
+        '<b>[STATUS]</b> no laboratório: reversing, recompilação e construção de ferramentas',
+        '<b>[REPOS]</b>  blackwall é público: <span class="hi">github.com/Blackwall-xs</span>',
+        '<b>[MODE]</b>   tudo é open source se souberes ler assembly',
+      ],
+    },
+    {
+      cmd: 'contact',
+      desc: 'onde me encontrar',
+      output: [
+        '<span class="hi">github.com/Blackwall-xs</span>   trabalho público',
+        '<span class="hi">github.com/hexcess</span>       todo o resto',
+      ],
+    },
+  ],
+  unknownCmd: (c) => `bash: ${c}: comando não encontrado`,
+  unknownHint: "tenta 'help'",
+  langUsage: 'uso: lang en|pt',
+  langSet: (l) => `língua alterada para ${l}`,
+  sudo: 'boa tentativa. esta shell não é real.',
+  whoamiHeading: 'quem sou eu',
   whoami: [
     'Trabalho junto ao metal: desmontar binários lançados para mapear comportamento não documentado, levantar código máquina legado para alvos nativos e ligar as <b>camadas de gráficos e de hooks</b> que os põem a correr.',
     'O resto do tempo vai para sistemas de jogos, infraestrutura de homelab e ferramentas defensivas.',
@@ -121,4 +266,4 @@ const pt: Content = {
   footerNote: 'hexcess.github.io',
 };
 
-export const ui: Record<Locale, Content> = { en, pt };
+export const ui: Record<Lang, Content> = { en, pt };
