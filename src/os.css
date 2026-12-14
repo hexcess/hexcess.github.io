@@ -40,20 +40,42 @@
 .icon:hover svg { opacity: 1; }
 .icon span { word-break: break-word; }
 
-/* windows */
+/* windows (size comes from the window manager) */
 .win {
   position: fixed;
   display: flex; flex-direction: column;
-  width: min(36rem, calc(100vw - 1.5rem));
-  max-height: min(72vh, 42rem);
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: 6px;
   box-shadow: 0 14px 44px rgba(0, 0, 0, .55);
   overflow: hidden;
 }
-.win[data-app='terminal'] { width: min(40rem, calc(100vw - 1.5rem)); }
 .win.active { border-color: #3d4149; }
+
+/* resize corner */
+.winsize {
+  position: absolute; right: 0; bottom: 0;
+  width: 17px; height: 17px;
+  cursor: nwse-resize; touch-action: none; z-index: 3;
+}
+.winsize::after {
+  content: ''; position: absolute; right: 4px; bottom: 4px;
+  width: 7px; height: 7px;
+  border-right: 2px solid var(--faint); border-bottom: 2px solid var(--faint);
+}
+.win:hover .winsize::after { border-color: var(--red); }
+
+/* snap preview (hyprland-style) */
+.snap-preview {
+  position: fixed; z-index: 15;
+  background: rgba(225, 37, 27, .10);
+  border: 1px solid var(--red);
+  border-radius: 4px;
+  pointer-events: none;
+}
+.snap-preview.left { left: 4px; top: 4px; width: calc(50vw - 8px); height: calc(100dvh - 60px); }
+.snap-preview.right { right: 4px; top: 4px; width: calc(50vw - 8px); height: calc(100dvh - 60px); }
+.snap-preview.max { inset: 4px 4px 56px; }
 .winbar {
   display: flex; justify-content: space-between; align-items: center;
   padding: .4rem .5rem .4rem .8rem;
@@ -76,9 +98,15 @@
 }
 .winbtn:hover { background: var(--line); color: var(--text); }
 .winbtn.close:hover { background: var(--red); color: #fff; }
-.winbody { padding: 1rem 1.1rem 1.2rem; overflow: auto; }
+.winbody { flex: 1; min-height: 0; padding: 1rem 1.1rem 1.2rem; overflow: auto; }
 .winbody h2 { margin-top: 0; }
-.winbody .term { max-height: 55vh; overflow-y: auto; }
+.win[data-app='terminal'] .winbody { padding: 0; overflow: hidden; display: flex; }
+.win[data-app='terminal'] .term {
+  flex: 1; max-height: none; overflow-y: auto;
+  border: none; border-radius: 0; background: transparent;
+  padding: .9rem 1rem;
+  font-size: .88rem; line-height: 1.6;
+}
 
 /* taskbar */
 .taskbar {

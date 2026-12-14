@@ -28,7 +28,7 @@ export default function App() {
     () => window.matchMedia('(max-width: 34rem)').matches
   );
   const t = ui[lang];
-  const { wins, open, close, minimize, focus, move } = useWindows();
+  const { wins, open, close, minimize, focus, move, resize, setGeom } = useWindows();
 
   useEffect(() => {
     document.documentElement.lang = t.htmlLang;
@@ -111,6 +111,8 @@ export default function App() {
             onClose={() => close(w.id)}
             onMinimize={() => minimize(w.id)}
             onMove={(x, y) => move(w.id, x, y)}
+            onResize={(ww, hh) => resize(w.id, ww, hh)}
+            onGeom={(g, pre) => setGeom(w.id, g, pre)}
           >
             {body(w.app)}
           </Window>

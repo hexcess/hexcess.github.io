@@ -104,11 +104,6 @@ export default function Terminal({ t, onLang }: Props) {
       className="term" id="term" ref={termRef}
       onClick={() => inputRef.current?.focus()}
     >
-      <div className="bar">
-        <span>hexcess@night-city:~</span>
-        <span>bash</span>
-      </div>
-
       {lines.map((l) => (
         <div key={l.key} className={`line ${l.cls}`}
           dangerouslySetInnerHTML={{ __html: l.html }} />
