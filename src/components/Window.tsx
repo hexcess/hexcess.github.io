@@ -34,6 +34,8 @@ export default function Window({
 
   const startDrag = (e: React.PointerEvent) => {
     if (mobile) return;
+    // let the titlebar buttons receive their clicks: no capture on them
+    if ((e.target as HTMLElement).closest('button')) return;
     (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
     drag.current = { dx: e.clientX - w.x, dy: e.clientY - w.y };
   };
