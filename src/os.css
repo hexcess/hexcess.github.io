@@ -116,8 +116,30 @@
   background: var(--surface);
   border-top: 1px solid var(--line);
 }
-.tb-logo { font-weight: 600; font-size: .85rem; flex: none; }
-.tb-logo em { font-style: normal; color: var(--red); }
+.tb-start {
+  background: none; border: none; border-radius: 4px;
+  color: var(--text); font: inherit; font-weight: 600; font-size: .85rem;
+  padding: .2rem .5rem; cursor: pointer; flex: none;
+}
+.tb-start:hover { background: var(--bg); }
+.tb-start em { font-style: normal; color: var(--red); }
+
+.startmenu {
+  position: fixed; left: .5rem; bottom: calc(3.1rem + 4px); z-index: 70;
+  display: grid; grid-template-columns: repeat(2, minmax(9.5rem, 1fr)); gap: .15rem;
+  background: var(--surface);
+  border: 1px solid var(--line); border-radius: 6px;
+  padding: .4rem;
+  box-shadow: 0 -10px 34px rgba(0, 0, 0, .55);
+}
+.smitem {
+  display: flex; align-items: center; gap: .55rem;
+  background: none; border: none; border-radius: 4px;
+  color: var(--dim); font: inherit; font-size: .82rem;
+  padding: .45rem .6rem; cursor: pointer; text-align: left;
+}
+.smitem:hover { background: var(--bg); color: var(--text); }
+.smitem svg { width: 15px; height: 15px; color: var(--red); flex: none; }
 .tb-apps {
   display: flex; gap: .2rem; flex: 1;
   overflow-x: auto; scrollbar-width: none;
@@ -130,7 +152,8 @@
 }
 .tb-app svg { width: 13px; height: 13px; flex: none; }
 .tb-app:hover { color: var(--text); background: var(--bg); }
-.tb-app.open { border-color: var(--line); color: var(--text); }
+.tb-app.open, .tb-app.min { border-color: var(--line); color: var(--text); }
+.tb-app.min { color: var(--faint); }
 .tb-app.active { border-color: var(--red); color: var(--text); }
 .tb-right { display: flex; align-items: center; gap: .7rem; flex: none; }
 .tb-clock { color: var(--faint); font-size: .78rem; }

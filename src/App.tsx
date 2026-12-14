@@ -120,7 +120,7 @@ export default function App() {
 
         <Taskbar
           t={t} lang={lang} onLang={setLang}
-          wins={wins} activeApp={active?.app} onApp={onApp}
+          wins={wins} activeApp={active?.app} onApp={onApp} onOpen={open}
         />
       </div>
     </>
