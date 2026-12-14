@@ -70,7 +70,7 @@ const en: Content = {
     'Everything else lives at <a href="https://github.com/hexcess">github.com/hexcess</a>.',
   ],
   footerQuote: '"Wake up, samurai. We have a binary to reverse."',
-  footerNote: 'hexcess.github.io/hexcess',
+  footerNote: 'hexcess.github.io',
 };
 
 const pt: Content = {
@@ -118,7 +118,7 @@ const pt: Content = {
     'Todo o resto vive em <a href="https://github.com/hexcess">github.com/hexcess</a>.',
   ],
   footerQuote: '"Wake up, samurai. We have a binary to reverse."',
-  footerNote: 'hexcess.github.io/hexcess',
+  footerNote: 'hexcess.github.io',
 };
 
 export const ui: Record<Locale, Content> = { en, pt };
