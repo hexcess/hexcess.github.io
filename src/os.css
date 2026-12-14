@@ -1,0 +1,138 @@
+/* hexcess os: boot, desktop, windows, taskbar */
+
+.boot {
+  position: fixed; inset: 0; z-index: 100;
+  background: var(--bg);
+  padding: 2rem 1.5rem;
+  font-size: .92rem; line-height: 1.9;
+  color: var(--dim);
+  cursor: pointer;
+  overflow: hidden;
+}
+.boot .line { white-space: pre-wrap; }
+.boot .line b { color: var(--red); font-weight: 400; }
+
+.desktop {
+  position: relative;
+  min-height: 100dvh;
+  padding: 2.5rem 1.25rem 4.5rem;
+}
+
+/* desktop icons */
+.icons {
+  display: flex; flex-direction: column; gap: .9rem;
+  width: max-content;
+}
+.icon {
+  display: flex; flex-direction: column; align-items: center; gap: .3rem;
+  width: 6.5rem;
+  background: none; border: none; padding: .5rem .25rem;
+  color: var(--dim); font: inherit; font-size: .78rem;
+  cursor: pointer; border-radius: 4px;
+}
+.icon:hover { color: var(--text); background: rgba(225, 37, 27, .06); }
+.icon:focus-visible { outline: 1px solid var(--red); }
+.icon svg { width: 26px; height: 26px; color: var(--red); opacity: .8; }
+.icon:hover svg { opacity: 1; }
+.icon span { word-break: break-word; }
+
+/* windows */
+.win {
+  position: fixed;
+  display: flex; flex-direction: column;
+  width: min(36rem, calc(100vw - 1.5rem));
+  max-height: min(72vh, 42rem);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  box-shadow: 0 14px 44px rgba(0, 0, 0, .55);
+  overflow: hidden;
+}
+.win[data-app='terminal'] { width: min(40rem, calc(100vw - 1.5rem)); }
+.win.active { border-color: #3d4149; }
+.winbar {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: .4rem .5rem .4rem .8rem;
+  border-bottom: 1px solid var(--line);
+  cursor: grab; touch-action: none; user-select: none;
+  flex: none;
+}
+.winbar:active { cursor: grabbing; }
+.wintitle {
+  display: flex; align-items: center; gap: .5rem;
+  color: var(--text); font-size: .85rem; font-weight: 600;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.wintitle svg { width: 14px; height: 14px; color: var(--red); flex: none; }
+.winbtns { display: flex; gap: .2rem; flex: none; }
+.winbtn {
+  background: none; border: none; border-radius: 3px;
+  color: var(--dim); font: inherit; font-size: .95rem; line-height: 1;
+  padding: .2rem .45rem; cursor: pointer;
+}
+.winbtn:hover { background: var(--line); color: var(--text); }
+.winbtn.close:hover { background: var(--red); color: #fff; }
+.winbody { padding: 1rem 1.1rem 1.2rem; overflow: auto; }
+.winbody h2 { margin-top: 0; }
+.winbody .term { max-height: 55vh; overflow-y: auto; }
+
+/* taskbar */
+.taskbar {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
+  display: flex; align-items: center; gap: .75rem;
+  padding: .35rem .7rem;
+  background: var(--surface);
+  border-top: 1px solid var(--line);
+}
+.tb-logo { font-weight: 600; font-size: .85rem; flex: none; }
+.tb-logo em { font-style: normal; color: var(--red); }
+.tb-apps {
+  display: flex; gap: .2rem; flex: 1;
+  overflow-x: auto; scrollbar-width: none;
+}
+.tb-app {
+  display: flex; align-items: center; gap: .4rem;
+  background: none; border: 1px solid transparent; border-radius: 4px;
+  color: var(--dim); font: inherit; font-size: .78rem;
+  padding: .22rem .5rem; cursor: pointer; white-space: nowrap;
+}
+.tb-app svg { width: 13px; height: 13px; flex: none; }
+.tb-app:hover { color: var(--text); background: var(--bg); }
+.tb-app.open { border-color: var(--line); color: var(--text); }
+.tb-app.active { border-color: var(--red); color: var(--text); }
+.tb-right { display: flex; align-items: center; gap: .7rem; flex: none; }
+.tb-clock { color: var(--faint); font-size: .78rem; }
+
+/* settings app */
+.setrow {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: .5rem 0; border-bottom: 1px solid var(--line);
+  color: var(--dim);
+}
+.setrow:last-child { border-bottom: none; }
+.setval { display: flex; gap: .3rem; }
+.setbtn {
+  background: none; border: 1px solid var(--line); border-radius: 3px;
+  color: var(--dim); font: inherit; font-size: .8rem;
+  padding: .15rem .55rem; cursor: pointer;
+}
+.setbtn:hover { color: var(--text); border-color: var(--faint); }
+.setbtn.on { color: var(--red); border-color: var(--red); }
+
+/* mobile: launcher + full-screen windows */
+@media (max-width: 34rem) {
+  .desktop { padding: 1rem .75rem 4rem; }
+  .icons { flex-direction: row; flex-wrap: wrap; gap: .3rem; }
+  .icon { width: 5.2rem; }
+  .win {
+    left: 0 !important; top: 0 !important;
+    width: 100vw !important; max-height: none;
+    height: calc(100dvh - 3.1rem);
+    border: none; border-radius: 0;
+  }
+  .winbar { cursor: default; }
+  .taskbar { padding: .3rem .5rem; }
+  .tb-app span { display: none; }
+  .tb-app { padding: .3rem .45rem; }
+  .tb-clock { display: none; }
+}

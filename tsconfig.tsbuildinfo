@@ -1,1 +1,1 @@
-{"root":["./src/app.tsx","./src/main.tsx","./src/components/glyphrain.tsx","./src/components/reveal.tsx","./src/components/terminal.tsx","./src/i18n/ui.ts"],"version":"5.9.3"}
+{"root":["./src/app.tsx","./src/main.tsx","./src/components/boot.tsx","./src/components/glyphrain.tsx","./src/components/icons.tsx","./src/components/taskbar.tsx","./src/components/terminal.tsx","./src/components/window.tsx","./src/components/apps.tsx","./src/i18n/ui.ts","./src/os/usewindows.ts"],"version":"5.9.3"}

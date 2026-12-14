@@ -5,6 +5,25 @@ export const languages = {
 
 export type Lang = keyof typeof languages;
 
+export type AppId =
+  | 'terminal'
+  | 'about'
+  | 'focus'
+  | 'toolchain'
+  | 'work'
+  | 'contact'
+  | 'settings';
+
+export const APP_ORDER: AppId[] = [
+  'about',
+  'focus',
+  'toolchain',
+  'work',
+  'terminal',
+  'contact',
+  'settings',
+];
+
 /** cls: cmd = bright prompt line, out = dim output, err = error */
 export interface TermLine {
   cls: 'cmd' | 'out' | 'err';
@@ -24,7 +43,10 @@ export interface Content {
   htmlLang: string;
   title: string;
   description: string;
-  boot: TermLine[];
+  boot: string[];
+  apps: Record<AppId, { title: string; label: string }>;
+  settings: { heading: string; lang: string; rain: string };
+  work: { desc: string; linkLabel: string };
   bootHint: string;
   prompt: string;
   help: string[];
@@ -36,38 +58,48 @@ export interface Content {
   sudo: string;
   whoamiHeading: string;
   whoami: string[];
+  quote: string;
   focusHeading: string;
   focus: { k: string; d: string }[];
   toolchainHeading: string;
   toolchain: { gk: string; gv: string }[];
   contactHeading: string;
   contact: string[];
-  footerQuote: string;
-  footerNote: string;
 }
 
 const en: Content = {
   htmlLang: 'en',
-  title: 'hexcess - reverse engineering & title runners',
+  title: 'hexcess os - reverse engineering & title runners',
   description:
     'hexcess // k1ngsl4y3r. Low-level systems, reverse engineering, binary recompilation, D3D12 and Vulkan. Closer to the metal.',
   boot: [
-    { cls: 'cmd', html: '<span class="p">$</span> whoami' },
-    { cls: 'out', html: 'hexcess <span class="hi">//</span> k1ngsl4y3r' },
-    { cls: 'out', html: 'low-level systems, reverse engineering <span class="hi">&amp;</span> title runners' },
-    { cls: 'cmd', html: '<span class="p">$</span> cat focus.txt' },
-    { cls: 'out', html: 'reverse engineering &amp; binary analysis' },
-    { cls: 'out', html: 'static &amp; dynamic recompilation' },
-    { cls: 'out', html: 'graphics pipelines: <span class="hi">d3d12 &amp; vulkan</span>' },
-    { cls: 'out', html: 'homelab, infrastructure &amp; security research' },
-    { cls: 'out', html: 'game systems &amp; server engineering' },
-    { cls: 'cmd', html: '<span class="p">$</span> ls ~/work' },
-    { cls: 'out', html: '<span class="hi">blackwall-xs/</span>  experimental xbox series x|s (gdk) title runner' },
-    { cls: 'cmd', html: '<span class="p">$</span> status' },
-    { cls: 'out', html: '<b>[STATUS]</b> in the lab: reversing, recompiling, building tooling' },
-    { cls: 'out', html: '<b>[REPOS]</b>  blackwall is public: <span class="hi">github.com/Blackwall-xs</span>' },
-    { cls: 'out', html: '<b>[MODE]</b>   everything is open source if you can read assembly' },
+    '<b>[ OK ]</b> hexcess-os 2.0.0-night-city',
+    '<b>[ OK ]</b> cpu: x86-64, all cores online',
+    '<b>[ OK ]</b> mem: 64K corrupted by unsafe code (fine)',
+    '<b>[ OK ]</b> gfx: d3d12 / vulkan backend attached',
+    '<b>[ OK ]</b> re: ghidra bridge up',
+    '<b>[ OK ]</b> net: github.com reachable',
+    '<b>[ OK ]</b> wm: window manager online',
+    'welcome, samurai. click or press any key.',
   ],
+  apps: {
+    terminal: { title: 'Terminal', label: 'terminal' },
+    about: { title: 'about.txt', label: 'about' },
+    focus: { title: 'focus.txt', label: 'focus' },
+    toolchain: { title: 'toolchain.app', label: 'toolchain' },
+    work: { title: 'work', label: 'work' },
+    contact: { title: 'contact.sh', label: 'contact' },
+    settings: { title: 'settings.app', label: 'settings' },
+  },
+  settings: {
+    heading: 'settings',
+    lang: 'language',
+    rain: 'background glyph rain',
+  },
+  work: {
+    desc: 'Experimental Xbox Series X|S (GDK) title runner for Windows x64: PE loader, XMem, d3d12_xs to PC D3D12, RDNA2 to DXIL. C++20 / CMake, GPL-3.0-or-later.',
+    linkLabel: 'github.com/Blackwall-xs',
+  },
   bootHint: "type 'help' to explore",
   prompt: '$',
   help: [
@@ -133,6 +165,7 @@ const en: Content = {
     'I work close to the metal: tearing down shipped binaries to map undocumented behavior, lifting legacy machine code onto native targets, and wiring the <b>graphics and hook layers</b> that make it run.',
     'The rest of the time goes to game systems, homelab infrastructure, and defensive tooling.',
   ],
+  quote: '"Wake up, samurai. We have a binary to reverse."',
   focusHeading: 'focus',
   focus: [
     { k: 'RE', d: 'disassembly and decompilation workflows, control-flow reconstruction, structure recovery, undocumented formats.' },
@@ -152,32 +185,41 @@ const en: Content = {
     'Public work: <a href="https://github.com/Blackwall-xs">github.com/Blackwall-xs</a> - an experimental Xbox Series X|S (GDK) title runner for Windows x64.',
     'Everything else lives at <a href="https://github.com/hexcess">github.com/hexcess</a>.',
   ],
-  footerQuote: '"Wake up, samurai. We have a binary to reverse."',
-  footerNote: 'hexcess.github.io',
 };
 
 const pt: Content = {
   htmlLang: 'pt-PT',
-  title: 'hexcess - engenharia inversa e title runners',
+  title: 'hexcess os - engenharia inversa e title runners',
   description:
     'hexcess // k1ngsl4y3r. Sistemas de baixo nível, engenharia inversa, recompilação de binários, D3D12 e Vulkan. Junto ao metal.',
   boot: [
-    { cls: 'cmd', html: '<span class="p">$</span> whoami' },
-    { cls: 'out', html: 'hexcess <span class="hi">//</span> k1ngsl4y3r' },
-    { cls: 'out', html: 'sistemas de baixo nível, engenharia inversa <span class="hi">&amp;</span> title runners' },
-    { cls: 'cmd', html: '<span class="p">$</span> cat focus.txt' },
-    { cls: 'out', html: 'engenharia inversa &amp; análise de binários' },
-    { cls: 'out', html: 'recompilação estática &amp; dinâmica' },
-    { cls: 'out', html: 'pipelines gráficos: <span class="hi">d3d12 &amp; vulkan</span>' },
-    { cls: 'out', html: 'homelab, infraestrutura &amp; investigação de segurança' },
-    { cls: 'out', html: 'sistemas de jogos &amp; engenharia de servidores' },
-    { cls: 'cmd', html: '<span class="p">$</span> ls ~/work' },
-    { cls: 'out', html: '<span class="hi">blackwall-xs/</span>  title runner experimental para xbox series x|s (gdk)' },
-    { cls: 'cmd', html: '<span class="p">$</span> status' },
-    { cls: 'out', html: '<b>[STATUS]</b> no laboratório: reversing, recompilação e construção de ferramentas' },
-    { cls: 'out', html: '<b>[REPOS]</b>  blackwall é público: <span class="hi">github.com/Blackwall-xs</span>' },
-    { cls: 'out', html: '<b>[MODE]</b>   tudo é open source se souberes ler assembly' },
+    '<b>[ OK ]</b> hexcess-os 2.0.0-night-city',
+    '<b>[ OK ]</b> cpu: x86-64, todos os núcleos online',
+    '<b>[ OK ]</b> mem: 64K corrompida por código inseguro (normal)',
+    '<b>[ OK ]</b> gfx: backend d3d12 / vulkan ligado',
+    '<b>[ OK ]</b> re: ponte ghidra ativa',
+    '<b>[ OK ]</b> net: github.com acessível',
+    '<b>[ OK ]</b> wm: gestor de janelas online',
+    'bem-vindo, samurai. clica ou prime qualquer tecla.',
   ],
+  apps: {
+    terminal: { title: 'Terminal', label: 'terminal' },
+    about: { title: 'sobre.txt', label: 'sobre' },
+    focus: { title: 'foco.txt', label: 'foco' },
+    toolchain: { title: 'toolchain.app', label: 'toolchain' },
+    work: { title: 'trabalho', label: 'trabalho' },
+    contact: { title: 'contacto.sh', label: 'contacto' },
+    settings: { title: 'definições.app', label: 'definições' },
+  },
+  settings: {
+    heading: 'definições',
+    lang: 'língua',
+    rain: 'chuva de glifos de fundo',
+  },
+  work: {
+    desc: 'Title runner experimental para Xbox Series X|S (GDK) em Windows x64: PE loader, XMem, d3d12_xs para D3D12 de PC, RDNA2 para DXIL. C++20 / CMake, GPL-3.0-or-later.',
+    linkLabel: 'github.com/Blackwall-xs',
+  },
   bootHint: "escreve 'help' para explorar",
   prompt: '$',
   help: [
@@ -243,6 +285,7 @@ const pt: Content = {
     'Trabalho junto ao metal: desmontar binários lançados para mapear comportamento não documentado, levantar código máquina legado para alvos nativos e ligar as <b>camadas de gráficos e de hooks</b> que os põem a correr.',
     'O resto do tempo vai para sistemas de jogos, infraestrutura de homelab e ferramentas defensivas.',
   ],
+  quote: '"Wake up, samurai. We have a binary to reverse."',
   focusHeading: 'foco',
   focus: [
     { k: 'RE', d: 'fluxos de desassemblagem e decompilação, reconstrução de fluxo de controlo, recuperação de estruturas e formatos não documentados.' },
@@ -262,8 +305,6 @@ const pt: Content = {
     'Trabalho público: <a href="https://github.com/Blackwall-xs">github.com/Blackwall-xs</a> - um title runner experimental para Xbox Series X|S (GDK) em Windows x64.',
     'Todo o resto vive em <a href="https://github.com/hexcess">github.com/hexcess</a>.',
   ],
-  footerQuote: '"Wake up, samurai. We have a binary to reverse."',
-  footerNote: 'hexcess.github.io',
 };
 
 export const ui: Record<Lang, Content> = { en, pt };

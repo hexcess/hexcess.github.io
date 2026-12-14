@@ -1,20 +1,34 @@
 import { useEffect, useState } from 'react';
-import { ui, languages, type Lang } from './i18n/ui';
-import Terminal from './components/Terminal';
+import { APP_ORDER, ui, type AppId, type Lang } from './i18n/ui';
+import { useWindows } from './os/useWindows';
+import Boot from './components/Boot';
 import GlyphRain from './components/GlyphRain';
-import Reveal from './components/Reveal';
+import Window from './components/Window';
+import Taskbar from './components/Taskbar';
+import { AppIcon } from './components/Icons';
+import Terminal from './components/Terminal';
+import {
+  AboutApp, ContactApp, FocusApp, SettingsApp, ToolchainApp, WorkApp,
+} from './components/apps';
 
-const STORE_KEY = 'hexcess-lang';
+const LANG_KEY = 'hexcess-lang';
+const RAIN_KEY = 'hexcess-rain';
 
 function initialLang(): Lang {
-  const saved = localStorage.getItem(STORE_KEY);
+  const saved = localStorage.getItem(LANG_KEY);
   if (saved === 'en' || saved === 'pt') return saved;
   return navigator.language?.toLowerCase().startsWith('pt') ? 'pt' : 'en';
 }
 
 export default function App() {
+  const [booted, setBooted] = useState(false);
   const [lang, setLang] = useState<Lang>(initialLang);
+  const [rain, setRain] = useState(() => localStorage.getItem(RAIN_KEY) !== '0');
+  const [mobile, setMobile] = useState(
+    () => window.matchMedia('(max-width: 34rem)').matches
+  );
   const t = ui[lang];
+  const { wins, open, close, minimize, focus, move } = useWindows();
 
   useEffect(() => {
     document.documentElement.lang = t.htmlLang;
@@ -22,75 +36,90 @@ export default function App() {
     document
       .querySelector('meta[name="description"]')
       ?.setAttribute('content', t.description);
-    localStorage.setItem(STORE_KEY, lang);
+    localStorage.setItem(LANG_KEY, lang);
   }, [lang, t]);
+
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 34rem)');
+    const onChange = () => setMobile(mq.matches);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
+
+  const setRainPersist = (v: boolean) => {
+    setRain(v);
+    localStorage.setItem(RAIN_KEY, v ? '1' : '0');
+  };
+
+  const active = [...wins].filter((w) => !w.min).sort((a, b) => b.z - a.z)[0];
+
+  const onApp = (app: AppId) => {
+    const w = wins.find((x) => x.app === app);
+    if (w && !w.min && active && active.app === app) minimize(w.id);
+    else open(app);
+  };
+
+  const body = (app: AppId) => {
+    switch (app) {
+      case 'terminal':
+        return <Terminal t={t} onLang={setLang} />;
+      case 'about':
+        return <AboutApp t={t} />;
+      case 'focus':
+        return <FocusApp t={t} />;
+      case 'toolchain':
+        return <ToolchainApp t={t} />;
+      case 'work':
+        return <WorkApp t={t} />;
+      case 'contact':
+        return <ContactApp t={t} />;
+      case 'settings':
+        return (
+          <SettingsApp
+            t={t} lang={lang} onLang={setLang} rain={rain} onRain={setRainPersist}
+          />
+        );
+    }
+  };
+
+  if (!booted) {
+    return <Boot lines={t.boot} onDone={() => setBooted(true)} />;
+  }
 
   return (
     <>
-      <GlyphRain />
-      <div className="wrap">
-        <header className="top">
-          <span className="id">hexcess<em>_</em></span>
-          <span className="meta">
-            <nav className="langs" aria-label="language">
-              {(Object.keys(languages) as Lang[]).map((l) =>
-                l === lang ? (
-                  <span key={l} className="cur" aria-current="true">
-                    {l.toUpperCase()}
-                  </span>
-                ) : (
-                  <button key={l} className="langbtn" onClick={() => setLang(l)}>
-                    {l.toUpperCase()}
-                  </button>
-                )
-              )}
-            </nav>
-            <a className="gh" href="https://github.com/hexcess">github.com/hexcess</a>
-          </span>
-        </header>
-
-        <Terminal t={t} lang={lang} onLang={setLang} />
-
-        <Reveal>
-          <h2>{t.whoamiHeading}</h2>
-          {t.whoami.map((p, i) => (
-            <p key={i} className="lede" dangerouslySetInnerHTML={{ __html: p }} />
+      {rain && <GlyphRain />}
+      <div className="desktop">
+        <div className="icons">
+          {APP_ORDER.map((app) => (
+            <button key={app} className="icon" onClick={() => open(app)}>
+              <AppIcon app={app} />
+              <span>{t.apps[app].label}</span>
+            </button>
           ))}
-        </Reveal>
+        </div>
 
-        <Reveal>
-          <h2>{t.focusHeading}</h2>
-          <ul className="plain">
-            {t.focus.map((f) => (
-              <li key={f.k}>
-                <span className="k">{f.k}</span>
-                <span className="d">{f.d}</span>
-              </li>
-            ))}
-          </ul>
-        </Reveal>
+        {wins.map((w) => (
+          <Window
+            key={w.id}
+            w={w}
+            app={w.app}
+            title={t.apps[w.app].title}
+            mobile={mobile}
+            active={active?.id === w.id}
+            onFocus={() => focus(w.id)}
+            onClose={() => close(w.id)}
+            onMinimize={() => minimize(w.id)}
+            onMove={(x, y) => move(w.id, x, y)}
+          >
+            {body(w.app)}
+          </Window>
+        ))}
 
-        <Reveal>
-          <h2>{t.toolchainHeading}</h2>
-          {t.toolchain.map((g) => (
-            <div className="group" key={g.gk}>
-              <div className="gk">{g.gk}</div>
-              <div className="gv">{g.gv}</div>
-            </div>
-          ))}
-        </Reveal>
-
-        <Reveal>
-          <h2>{t.contactHeading}</h2>
-          {t.contact.map((p, i) => (
-            <p key={i} className="lede" dangerouslySetInnerHTML={{ __html: p }} />
-          ))}
-        </Reveal>
-
-        <footer>
-          <span className="q">{t.footerQuote}</span>
-          <span>{t.footerNote}</span>
-        </footer>
+        <Taskbar
+          t={t} lang={lang} onLang={setLang}
+          wins={wins} activeApp={active?.app} onApp={onApp}
+        />
       </div>
     </>
   );
