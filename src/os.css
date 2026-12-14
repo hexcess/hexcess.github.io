@@ -14,7 +14,8 @@
 
 .desktop {
   position: relative;
-  min-height: 100dvh;
+  height: 100dvh;
+  overflow: hidden;
   padding: 2.5rem 1.25rem 4.5rem;
 }
 
@@ -22,6 +23,9 @@
 .icons {
   display: flex; flex-direction: column; gap: .9rem;
   width: max-content;
+  max-height: calc(100dvh - 7rem);
+  overflow-y: auto;
+  scrollbar-width: none;
 }
 .icon {
   display: flex; flex-direction: column; align-items: center; gap: .3rem;
